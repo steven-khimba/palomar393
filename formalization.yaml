@@ -1,0 +1,173 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 393: widths of factorial factorizations"
+  description: >-
+    Lean 4 proof that the minimum width of a set of at least two distinct
+    positive integers whose product is n! tends to infinity.  It follows in
+    particular that only finitely many factorials admit such a factorization
+    of width one.  The proof uses OpenAI's proved abc theorem and a direct
+    argument on the two endpoint factors.
+  authors:
+    - "Steven Kearney"
+  responsible_maintainers:
+    - "Steven Kearney <steven@khimba.ai>"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 393"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem proposer"
+      - name: "Ronald Graham"
+        role: "problem source coauthor"
+      - name: "Thomas Bloom"
+        role: "editor of the Erdős Problems database"
+    id: "https://www.erdosproblems.com/393"
+    type: "web post"
+    relationship: "formalizes"
+    note: >-
+      Source of the convergence question and width-one variant.  Both target
+      types were checked separately against Formal Conjectures commit
+      9097e2f90e66d2f6244209cb1c07f7120d17ec53.  The submitted width-one
+      theorem proves the negation of the source's infinitude proposition.
+    author_endorsement: "not-contacted"
+
+  - title: "The Diophantine equation P(x)=n! and a result of M. Overholt"
+    authors:
+      - "Florian Luca"
+    type: "article"
+    location: "Glasnik Matematicki, Series III 37 (2002), 269-273"
+    relationship: "background"
+    note: >-
+      Gives a more general conditional polynomial result.  The submitted Lean
+      development uses a separate direct endpoint argument.
+    author_endorsement: "not-contacted"
+
+  - title: "The abc conjecture - December 11, 2026"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026"
+    type: "article and formal proof"
+    location: "Theorem D and the Lean constant-form abc theorem"
+    relationship: "adapts"
+    note: >-
+      The project includes and imports the pinned Lean proof of abc.  The
+      factorial-width result specializes its constant-form theorem at
+      exponent two.  OpenAI describes the mathematical manuscripts as
+      outputs of an unnamed internal model.
+    license: "Apache-2.0 (Lean sources)"
+    author_endorsement: "not-contacted"
+
+  - title: "Left to Solve factorial-plus-one arguments"
+    contributors:
+      - name: "Left to Solve contributors"
+        role: "Lean proof contributors"
+    id: "https://github.com/lefttosolve2/open-math-agents/tree/e123e2b36501ac044cc3c7a538c70b62c26bad82"
+    type: "formal proof development"
+    relationship: "adapts"
+    note: >-
+      Source of elementary coprimality and prime-factor arguments adapted in
+      the direct endpoint proof.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/393.lean"
+    relationship: "adapts"
+    note: "Pinned source of the width definition and the two reference propositions."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-02-000011"
+    relationship: "independent"
+    note: >-
+      Daniel Veljjanoski's earlier conditional formalization of this problem.
+      No priority claim is made here.
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI"
+    relationship: "builds-on"
+    note: "Pinned source of the proved abc theorem imported by the solution."
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11A25"
+    - "11N37"
+
+status:
+  scope: >-
+    The main convergence question in Erdős Problem 393 and its width-one
+    variant.  Both are unconditional consequences of the included, pinned
+    proof of abc.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos393.erdos_393"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos393.finite_width_one"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "OpenAI Codex (model version not recorded)"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex worked in a local Lean project with pinned Mathlib and OpenAI
+        proof sources.  Lake builds, statement-comparison checks, source-hash
+        checks and axiom audits were used during development.
+      prompting_notes: >-
+        Steven Kearney directed the choice of problem, proof development,
+        verification and release.  Codex developed and checked the direct
+        endpoint proof through an interactive agent workflow.  Complete
+        prompt transcripts are not included in the repository.
+      cost:
+        hardware: "API-backed model use and a local Apple Silicon Mac"
+  notes: >-
+    The available development record does not establish a reliable wall-time
+    or monetary-cost total, so neither is reported.
+
+fidelity:
+  divergences: >-
+    The definition, convergence target and width-one set match the pinned
+    Formal Conjectures declarations by definitional equality in a separate
+    comparison.  The reference width-one proposition asks for infinitude;
+    the submitted theorem proves that the identical set is finite.  The Lean
+    proof is qualitative and does not formalize the stronger quantitative
+    bound in the accompanying paper.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The original Lean 4.34.1 build checked both submitted declarations, and
+    its axiom audit reported only propext, Classical.choice and Quot.sound.
+    The Palomar process independently rebuilds and compares the submitted port.
+
+alignment:
+  namespace: "Erdos393"
+  statements:
+    - source: "Erdős 393: the minimum factorial-factorization width tends to infinity"
+      lean: "Erdos393.erdos_393"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős 393 variant: width one occurs infinitely often"
+      lean: "Erdos393.finite_width_one"
+      module: "Solution"
+      status: "disproved"
+
+acknowledgements: >-
+  Steven Kearney used OpenAI Codex to develop and check this formalization.
+  OpenAI's pinned abc development supplies the theorem used in the proof.
+  Elementary steps adapt the cited Left to Solve development.  The target
+  definition comes from Formal Conjectures.  Lean, Mathlib and all cited
+  source authors and contributors retain their respective credits.
